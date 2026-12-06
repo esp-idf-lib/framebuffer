@@ -80,10 +80,11 @@ esp_err_t fb_render(framebuffer_t *fb, void *render_ctx)
 
     if (xSemaphoreTake(fb->mutex, 0) != pdTRUE)
         return ESP_ERR_INVALID_STATE;
-    CHECK(fb->render(fb, render_ctx));
+
+    esp_err_t res = fb->render(fb, render_ctx);
     xSemaphoreGive(fb->mutex);
 
-    return ESP_OK;
+    return res;
 }
 
 esp_err_t fb_set_pixel_rgb(framebuffer_t *fb, size_t x, size_t y, rgb_t color)
